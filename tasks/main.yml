@@ -24,8 +24,10 @@
   with_items:
     - { src: '.env.j2', dest: '{{ npm_home }}/.env' }
     - { src: 'docker-compose.yml.j2', dest: '{{ npm_home }}/docker-compose.yml' }
+  register: npm_files
 
-- name: Restart npm
-  ansible.builtin.shell: echo success
-  notify:
-    Restart npm
+- name: Ensure npm is running and apply changed configuration
+  community.docker.docker_compose_v2:
+    project_src: "{{ npm_home }}"
+    state: present
+    recreate: "{{ 'always' if (npm_files.changed) else 'auto' }}"

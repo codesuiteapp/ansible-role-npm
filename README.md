@@ -4,6 +4,8 @@
 
 Nginx와 기본 포트가 겹칩니다. 실습은 HTTP 18080과 HTTPS 18443을 사용합니다.
 
+[전체 Ansible Role 목록과 사용 가이드](https://github.com/codesuiteapp/ansible-roles/blob/main/docs/roles.md)
+
 ## 사용 가이드
 
 1. [설치와 첫 실행](docs/getting-started.md)

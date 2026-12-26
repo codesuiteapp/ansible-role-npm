@@ -1,15 +1,10 @@
+---
 - name: Start npm
-  ansible.builtin.command: "{{ docker_compose_bin }} up --detach"
-  args:
-    chdir: "{{ npm_home }}"
-  register: result
-  changed_when: result.changed
+  community.docker.docker_compose_v2:
+    project_src: "{{ npm_home }}"
+    state: present
 
 - name: Restart npm
-  ansible.builtin.shell:
-    "{{ docker_compose_bin }} down; {{ docker_compose_bin }} up --detach"
-  args:
-    chdir: "{{ npm_home }}"
-  register: result
-  changed_when: result.changed
-  ignore_errors: true
+  community.docker.docker_compose_v2:
+    project_src: "{{ npm_home }}"
+    state: restarted

@@ -1,7 +1,14 @@
-# Ansible Role: Nginx Proxy Manager
+# Nginx Proxy Manager
 
-## Deployment notes
+웹 관리 화면에서 프록시 호스트를 설정할 수 있도록 Nginx Proxy Manager를 배포합니다.
 
-To coexist with Nginx, override npm_http_port to 18080 and npm_https_port to 18443. Check npm_admin_port separately.
+Nginx와 기본 포트가 겹칩니다. 실습은 HTTP 18080과 HTTPS 18443을 사용합니다.
 
-Requires community.docker >= 3.6 and the Docker Compose v2 CLI plugin. The module uses Docker CLI discovery instead of docker_compose_bin. Provision the external network first if use_dkr_net is enabled. The role reconciles the project without running compose down.
+## 사용 가이드
+
+1. [설치와 첫 실행](docs/getting-started.md)
+2. [주요 설정과 기본값](docs/configuration.md)
+3. [업그레이드와 복구](docs/upgrade.md)
+4. [문제 해결](docs/troubleshooting.md)
+
+[기본값](defaults/main.yml) · [실행 작업](tasks/main.yml) · [이슈](https://github.com/codesuiteapp/ansible-role-npm/issues) · [라이선스](LICENSE)
